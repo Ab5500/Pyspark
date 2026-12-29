@@ -1,0 +1,56 @@
+PYSPARK PRACTICE REMINDER
+========================
+
+This folder is set up with:
+- Python virtual environment: .venv
+- PySpark: 4.3.0
+- Java: 17
+
+RUN A PYSPARK FILE
+------------------
+Open a terminal in this folder and activate the environment:
+
+    source .venv/bin/activate
+
+Then run any Python file:
+
+    python your_file.py
+
+In VS Code, select the Python interpreter inside this folder's .venv so
+Run/Debug uses the same environment. You can also run directly with:
+
+    .venv/bin/python your_file.py
+
+For local practice, create your Spark session like this:
+
+    SparkSession.builder.appName("MyPractice").master("local[*]").getOrCreate()
+
+If running Spark jobs from Python, make sure Spark workers use the same
+Python interpreter as the project environment. See practice.py for a working
+example.
+
+IF SOMETHING DOES NOT WORK
+--------------------------
+1. Confirm the terminal is in this folder and .venv is active.
+2. Check Python and PySpark:
+
+       python --version
+       python -c "import pyspark; print(pyspark.__version__)"
+
+3. Check Java:
+
+       java -version
+
+   This setup uses Java 17. If Java is missing or the version is incompatible,
+   install/select a supported Java runtime and restart VS Code.
+
+4. If PySpark is missing from this environment, install project dependencies:
+
+       python -m pip install -r requirements.txt
+
+5. Read the full error message. If it persists, copy the traceback and note
+   which command and Python interpreter you used.
+
+STARTER EXAMPLE
+---------------
+Run practice.py for examples of DataFrames, filtering, aggregation, and SQL.
